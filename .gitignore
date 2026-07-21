@@ -1,0 +1,14 @@
+# Ignore virtual environments
+venv/
+.venv/
+env/
+
+# Ignore sensitive information
+.streamlit/secrets.toml
+.env
+
+# Ignore system/IDE files
+__pycache__/
+*.pyc
+.vscode/
+.DS_Store
