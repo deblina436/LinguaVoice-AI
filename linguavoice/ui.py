@@ -143,7 +143,8 @@ def render_output_panel(text_input: str, target_language: str) -> None:
 
 def run_app() -> None:
     """Render the main application experience."""
-    if st.query_params.get("health") == "1":
+    query_health = st.query_params.get("health", [""])
+    if query_health and query_health[0] == "1":
         render_health_check()
         return
 

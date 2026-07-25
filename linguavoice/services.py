@@ -1,7 +1,6 @@
 """Integrations for document extraction, translation, and speech synthesis."""
 
 import tempfile
-from pathlib import Path
 from typing import BinaryIO
 
 import pandas as pd
@@ -14,6 +13,7 @@ from linguavoice.config import GEMINI_MODEL, get_gemini_client
 def extract_text_from_file(uploaded_file: BinaryIO, filename: str) -> str:
     """Extract text from a supported TXT, PDF, or CSV upload."""
     name = filename.lower()
+    uploaded_file.seek(0)
 
     if name.endswith(".txt"):
         return uploaded_file.read().decode("utf-8")
@@ -23,6 +23,7 @@ def extract_text_from_file(uploaded_file: BinaryIO, filename: str) -> str:
         return "".join(page.extract_text() or "" for page in reader.pages)
 
     if name.endswith(".csv"):
+        uploaded_file.seek(0)
         dataframe = pd.read_csv(uploaded_file)
         return dataframe.to_string(index=False)
 
