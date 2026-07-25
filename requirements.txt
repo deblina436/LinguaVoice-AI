@@ -1,5 +1,5 @@
-streamlit
-google-genai
-gTTS
 PyPDF2
+gTTS
+google-genai
 pandas
+streamlit
